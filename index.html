@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>שחר ונדלוביץ | מרצה לסלולר ומומחה חומרה ותוכנה</title>
+    
+    <!-- Google Fonts: Heebo for clean, modern Hebrew typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Heebo', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            900: '#1e3a8a',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom scrollbar for a premium feel */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8; 
+        }
+        
+        /* Smooth scrolling */
+        html { scroll-behavior: smooth; }
+
+        /* FAQ Accordion animation */
+        .faq-content {
+            transition: max-height 0.3s ease-in-out, opacity 0.3s ease-in-out;
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+        }
+        .faq-content.open {
+            max-height: 500px; /* Arbitrary large height */
+            opacity: 1;
+        }
+        .faq-icon {
+            transition: transform 0.3s ease;
+        }
+        .faq-btn[aria-expanded="true"] .faq-icon {
+            transform: rotate(180deg);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 font-sans antialiased selection:bg-brand-500 selection:text-white">
+
+    <!-- Header / Navbar -->
+    <header class="fixed w-full top-0 bg-white/80 backdrop-blur-md z-50 border-b border-slate-100 shadow-sm transition-all">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <!-- Logo (Text Only) -->
+            <div class="font-extrabold text-2xl tracking-tight text-slate-900">
+                שחר ונדלוביץ <span class="text-brand-600">.</span>
+            </div>
+            
+            <!-- Contact Quick Links -->
+            <div class="hidden md:flex items-center gap-6 font-medium text-slate-600">
+                <a href="mailto:Svandelovich@gmail.com" class="hover:text-brand-600 transition flex items-center gap-2">
+                    <i class="fa-regular fa-envelope"></i> Svandelovich@gmail.com
+                </a>
+                <a href="tel:0558859585" class="hover:text-brand-600 transition flex items-center gap-2" dir="ltr">
+                    <i class="fa-solid fa-phone"></i> 055-8859585
+                </a>
+                <a href="#contact" class="bg-slate-900 text-white px-5 py-2.5 rounded-full hover:bg-brand-600 transition shadow-lg shadow-brand-500/20">
+                    הזמן הרצאה
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="pt-40 pb-24 md:pt-52 md:pb-32 px-6 relative overflow-hidden">
+        <!-- Background Decoration -->
+        <div class="absolute top-0 right-0 -mr-20 -mt-20 w-96 h-96 rounded-full bg-brand-50 blur-3xl opacity-70 pointer-events-none"></div>
+        <div class="absolute bottom-0 left-0 -ml-20 -mb-20 w-80 h-80 rounded-full bg-slate-200 blur-3xl opacity-50 pointer-events-none"></div>
+
+        <div class="max-w-5xl mx-auto text-center relative z-10">
+            <div class="inline-block mb-4 px-4 py-1.5 rounded-full bg-brand-50 text-brand-700 font-semibold text-sm border border-brand-100">
+                <i class="fa-solid fa-microchip ml-1"></i> מרצה לסלולר ומומחה טכנולוגי
+            </div>
+            <h1 class="text-6xl md:text-8xl font-black text-slate-900 leading-[1.1] tracking-tight mb-8">
+                הניסיון שלי, <br>
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-600 to-slate-800">המקצוע שלכם.</span>
+            </h1>
+            <p class="text-xl md:text-2xl text-slate-600 leading-relaxed mb-12 max-w-3xl mx-auto font-light">
+                עם כ-20 שנות ניסיון בעולם הסלולר, אני מכשיר את הדור הבא של הטכנאים במכללות המובילות בחיפה והקריות. מתיאוריה מרתקת ועד לפרקטיקה והלחמות ברמת הרכיב.
+            </p>
+            
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#contact" class="w-full sm:w-auto px-10 py-5 bg-brand-600 text-white rounded-full font-bold text-lg hover:bg-brand-700 transition transform hover:-translate-y-1 shadow-xl shadow-brand-600/30 flex items-center justify-center gap-3">
+                    <i class="fa-brands fa-whatsapp text-2xl"></i> לתיאום הדרכות
+                </a>
+                <a href="#services" class="w-full sm:w-auto px-10 py-5 bg-white text-slate-900 rounded-full font-bold text-lg hover:bg-slate-50 transition border border-slate-200">
+                    תחומי הלימוד
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Banner / Marquee style list -->
+    <section id="services" class="py-10 bg-slate-900 text-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-wrap justify-center items-center gap-x-8 gap-y-4 text-lg md:text-xl font-medium opacity-90 text-center">
+                <span class="flex items-center gap-3"><i class="fa-solid fa-mobile-screen text-brand-500"></i> חומרת סלולר</span>
+                <span class="hidden md:inline text-slate-600">•</span>
+                <span class="flex items-center gap-3"><i class="fa-brands fa-android text-brand-500"></i> תוכנה ומערכות הפעלה</span>
+                <span class="hidden md:inline text-slate-600">•</span>
+                <span class="flex items-center gap-3"><i class="fa-solid fa-microscope text-brand-500"></i> הלחמות רכיבים מורכבות</span>
+                <span class="hidden md:inline text-slate-600">•</span>
+                <span class="flex items-center gap-3"><i class="fa-solid fa-screwdriver-wrench text-brand-500"></i> אבחון תקלות</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section class="py-32 px-6 bg-white">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-20">
+                <h2 class="text-4xl md:text-5xl font-extrabold text-slate-900 mb-6">למה ללמוד איתי?</h2>
+                <p class="text-xl text-slate-600 max-w-2xl mx-auto">שילוב נדיר של עבודת כפיים בשטח, ידע טכנולוגי עמוק, ויכולת להעביר את החומר בצורה הברורה ביותר.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+                <!-- Benefit 1 -->
+                <div class="bg-slate-50 rounded-[2rem] p-10 hover:shadow-2xl transition duration-300 border border-slate-100">
+                    <div class="w-16 h-16 bg-brand-100 text-brand-600 rounded-2xl flex items-center justify-center text-2xl mb-8">
+                        <i class="fa-solid fa-timeline"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-slate-900 mb-4">20 שנות ניסיון בשטח</h3>
+                    <p class="text-slate-600 leading-relaxed text-lg">
+                        אני לא מלמד רק מדפי הספר. הידע שלי מבוסס על שני עשורים של התמודדות יומיומית עם התקלות, המכשירים והטכנולוגיות המורכבות ביותר בעולם הסלולר.
+                    </p>
+                </div>
+
+                <!-- Benefit 2 -->
+                <div class="bg-slate-50 rounded-[2rem] p-10 hover:shadow-2xl transition duration-300 border border-slate-100">
+                    <div class="w-16 h-16 bg-brand-100 text-brand-600 rounded-2xl flex items-center justify-center text-2xl mb-8">
+                        <i class="fa-solid fa-chalkboard-user"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-slate-900 mb-4">מרצה בכיר במכללות</h3>
+                    <p class="text-slate-600 leading-relaxed text-lg">
+                        מלמד באופן קבוע במספר מכללות מובילות בחיפה והקריות. יש לי את הניסיון והכלים להנגיש חומר טכני מורכב לכל תלמיד, צעד אחר צעד, עד להבנה מלאה.
+                    </p>
+                </div>
+
+                <!-- Benefit 3 -->
+                <div class="bg-slate-50 rounded-[2rem] p-10 hover:shadow-2xl transition duration-300 border border-slate-100">
+                    <div class="w-16 h-16 bg-brand-100 text-brand-600 rounded-2xl flex items-center justify-center text-2xl mb-8">
+                        <i class="fa-solid fa-gears"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-slate-900 mb-4">פרקטיקה לפני הכל</h3>
+                    <p class="text-slate-600 leading-relaxed text-lg">
+                        אי אפשר ללמוד סלולר רק באוויר. ההרצאות שלי שמות דגש עצום על עבודה מעשית: פירוק, הרכבה, צריבות תוכנה, וטכניקות הלחמה מתקדמות (Micro-soldering).
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="py-32 px-6 bg-slate-50">
+        <div class="max-w-3xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-extrabold text-slate-900 mb-6">שאלות נפוצות</h2>
+                <p class="text-xl text-slate-600">מידע נוסף על ההרצאות ותחומי הלימוד</p>
+            </div>
+
+            <div class="space-y-4">
+                <!-- FAQ Item 1 -->
+                <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden">
+                    <button class="faq-btn w-full text-right px-8 py-6 flex justify-between items-center focus:outline-none" aria-expanded="false" onclick="toggleFaq(this)">
+                        <span class="text-xl font-bold text-slate-900">אילו נושאים ספציפיים אתה מלמד?</span>
+                        <i class="fa-solid fa-chevron-down text-brand-600 faq-icon"></i>
+                    </button>
+                    <div class="faq-content bg-slate-50/50 px-8">
+                        <p class="pb-6 text-slate-600 text-lg leading-relaxed">
+                            אני מכסה את כל הקשת המקצועית: החל מהכרת רכיבי חומרה בסיסיים, דרך פתרון תקלות תוכנה וצריבות, ועד להלחמות מיקרוסקופיות (Micro-Soldering) מורכבות ברמת הרכיב על גבי לוח האם.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- FAQ Item 2 -->
+                <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden">
+                    <button class="faq-btn w-full text-right px-8 py-6 flex justify-between items-center focus:outline-none" aria-expanded="false" onclick="toggleFaq(this)">
+                        <span class="text-xl font-bold text-slate-900">היכן מתקיימות ההרצאות שלך?</span>
+                        <i class="fa-solid fa-chevron-down text-brand-600 faq-icon"></i>
+                    </button>
+                    <div class="faq-content bg-slate-50/50 px-8">
+                        <p class="pb-6 text-slate-600 text-lg leading-relaxed">
+                            אני מרצה באופן קבוע במספר מכללות מובילות להכשרה מקצועית באזור חיפה והקריות. כמו כן, אני זמין להעביר הרצאות אורח, הדרכות צוותים והכשרות מקצועיות ממוקדות בתיאום מראש.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- FAQ Item 3 -->
+                <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden">
+                    <button class="faq-btn w-full text-right px-8 py-6 flex justify-between items-center focus:outline-none" aria-expanded="false" onclick="toggleFaq(this)">
+                        <span class="text-xl font-bold text-slate-900">האם נדרש ידע קודם כדי ללמוד אצלך?</span>
+                        <i class="fa-solid fa-chevron-down text-brand-600 faq-icon"></i>
+                    </button>
+                    <div class="faq-content bg-slate-50/50 px-8">
+                        <p class="pb-6 text-slate-600 text-lg leading-relaxed">
+                            זה תלוי במסלול. אני מלמד קורסי מבוא מאפס לאנשים ללא רקע טכני שרוצים להיכנס לתחום, ולצד זאת מעביר גם השתלמויות מקצועיות מתקדמות לטכנאים פעילים שרוצים לשפר את יכולות ההלחמה והאבחון שלהם.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Zero Friction WhatsApp Form Section -->
+    <section id="contact" class="py-32 px-6 bg-slate-900 text-white relative overflow-hidden">
+        <!-- Abstract shape -->
+        <div class="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none">
+            <div class="absolute -top-40 -left-40 w-96 h-96 bg-brand-600 rounded-full blur-[100px] opacity-30"></div>
+            <div class="absolute bottom-0 right-0 w-[500px] h-[500px] bg-brand-800 rounded-full blur-[120px] opacity-40"></div>
+        </div>
+
+        <div class="max-w-4xl mx-auto relative z-10 flex flex-col md:flex-row gap-16 items-center">
+            
+            <!-- Contact Info -->
+            <div class="flex-1 text-center md:text-right">
+                <h2 class="text-4xl md:text-5xl font-extrabold mb-6">בואו נדבר טכנולוגיה</h2>
+                <p class="text-xl text-slate-300 mb-10 leading-relaxed">
+                    מעוניינים לתאם הרצאה, הדרכה, או לשלב אותי בסגל המרצים שלכם? השאירו פרטים ונעבור ישירות לוואטסאפ.
+                </p>
+                
+                <div class="space-y-4">
+                    <div class="flex items-center justify-center md:justify-start gap-4 text-xl">
+                        <div class="w-12 h-12 bg-white/10 rounded-full flex items-center justify-center">
+                            <i class="fa-solid fa-phone text-brand-400"></i>
+                        </div>
+                        <span dir="ltr" class="font-medium tracking-wider">055-8859585</span>
+                    </div>
+                    <div class="flex items-center justify-center md:justify-start gap-4 text-xl">
+                        <div class="w-12 h-12 bg-white/10 rounded-full flex items-center justify-center">
+                            <i class="fa-regular fa-envelope text-brand-400"></i>
+                        </div>
+                        <span class="font-medium">Svandelovich@gmail.com</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- The Form -->
+            <div class="flex-1 w-full">
+                <div class="bg-white rounded-3xl p-8 md:p-10 shadow-2xl text-slate-900">
+                    <h3 class="text-2xl font-bold mb-6 text-center">שליחת הודעה מהירה</h3>
+                    <form id="whatsappForm" onsubmit="sendToWhatsapp(event)" class="space-y-5">
+                        <div>
+                            <label for="userName" class="block text-sm font-semibold text-slate-700 mb-2">איך קוראים לך?</label>
+                            <input type="text" id="userName" required
+                                class="w-full bg-slate-50 border border-slate-200 rounded-xl px-5 py-4 text-lg focus:outline-none focus:ring-2 focus:ring-brand-500 transition"
+                                placeholder="שם מלא / שם מכללה">
+                        </div>
+                        <div>
+                            <label for="userEmail" class="block text-sm font-semibold text-slate-700 mb-2">אימייל (אופציונלי לחזרה)</label>
+                            <input type="email" id="userEmail"
+                                class="w-full bg-slate-50 border border-slate-200 rounded-xl px-5 py-4 text-lg focus:outline-none focus:ring-2 focus:ring-brand-500 transition"
+                                placeholder="example@mail.com">
+                        </div>
+                        
+                        <button type="submit" class="w-full bg-brand-600 text-white rounded-xl py-4 text-xl font-bold hover:bg-brand-700 transition shadow-lg shadow-brand-500/30 flex items-center justify-center gap-3 mt-4">
+                            <span>המשך לשיחה בוואטסאפ</span>
+                            <i class="fa-brands fa-whatsapp text-2xl"></i>
+                        </button>
+                    </form>
+                    <p class="text-center text-xs text-slate-500 mt-4">
+                        <i class="fa-solid fa-lock mr-1"></i> הפרטים נשלחים ישירות אליי בצורה מאובטחת.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 py-10 text-center">
+        <div class="max-w-7xl mx-auto px-6">
+            <h4 class="text-2xl font-black text-slate-900 mb-4">שחר ונדלוביץ <span class="text-brand-600">.</span></h4>
+            <p class="text-slate-500 font-medium mb-6">מרצה לסלולר ומומחה חומרה ותוכנה</p>
+            <div class="flex justify-center gap-6 mb-8 text-2xl text-slate-400">
+                <a href="https://wa.me/972558859585" target="_blank" class="hover:text-brand-600 transition"><i class="fa-brands fa-whatsapp"></i></a>
+                <a href="mailto:Svandelovich@gmail.com" class="hover:text-brand-600 transition"><i class="fa-regular fa-envelope"></i></a>
+            </div>
+            <p class="text-sm text-slate-400">
+                &copy; <span id="year"></span> שחר ונדלוביץ. כל הזכויות שמורות.
+            </p>
+        </div>
+    </footer>
+
+    <!-- Interactive Scripts -->
+    <script>
+        // Set current year in footer
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // FAQ Accordion Logic
+        function toggleFaq(button) {
+            const content = button.nextElementSibling;
+            const isExpanded = button.getAttribute('aria-expanded') === 'true';
+            
+            // Close all others
+            document.querySelectorAll('.faq-btn').forEach(btn => {
+                btn.setAttribute('aria-expanded', 'false');
+                btn.nextElementSibling.classList.remove('open');
+            });
+
+            // Toggle current
+            if (!isExpanded) {
+                button.setAttribute('aria-expanded', 'true');
+                content.classList.add('open');
+            }
+        }
+
+        // Zero Friction WhatsApp Form Logic
+        function sendToWhatsapp(event) {
+            event.preventDefault(); // Prevent standard form submission
+            
+            const name = document.getElementById('userName').value.trim();
+            const email = document.getElementById('userEmail').value.trim();
+            
+            // Format the phone number
+            const phoneNumber = "972558859585"; 
+            
+            // Construct the message
+            let message = `היי שחר, הגעתי לאתר שלך. קוראים לי ${name}.`;
+            if (email) {
+                message += `\nהאימייל שלי הוא: ${email}`;
+            }
+            message += `\nאשמח לדבר איתך לגבי הרצאות והדרכות בתחום הסלולר!`;
+            
+            // Encode the message for URL
+            const encodedMessage = encodeURIComponent(message);
+            
+            // Create WhatsApp API link
+            const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodedMessage}`;
+            
+            // Open in new tab/window
+            window.open(whatsappUrl, '_blank');
+        }
+    </script>
+</body>
+</html>
+
+
